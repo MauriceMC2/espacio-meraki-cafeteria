@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio Meraki | Cafetería</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2270%22>☕</text></svg>">
+</head>
+<body style="background: #2b4f3b; color: white; display: flex; justify-content: center; align-items: center; height: 100vh; font-family: sans-serif;">
+    <h2>Cargando nuestra tienda...</h2>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.1/sql-wasm.js"></script>
+    <script src="js/common.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="js/db.js"></script>
+    <script>
+        (async () => {
+            await initDb();
+            // Verificación con firma digital para evitar suplantación manual
+            const user = await verifySession();
+            if(user) {
+                await setCurrentUser(user);
+                const target = (user.role === 'SELLER') ? 'admin.html' : 'cliente.html';
+                window.location.replace(target);
+            } else {
+                window.location.replace('acceso.html');
+            }
+        })();
+    </script>
+</body>
+</html>

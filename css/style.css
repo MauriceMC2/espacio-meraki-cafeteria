@@ -1,0 +1,390 @@
+/* --- COLORES Y VARIABLES --- */
+/* Defino los colores y medidas que se repiten en el sitio. */
+:root {
+  --color-mint-light: #e6fced;    /* Verde para fondos */
+  --color-mint-primary: #a3e4b7;  /* Verde para elementos principales */
+  --color-sage-soft: #84bca1;     /* Verde para detalles */
+  --color-sage-dark: #4b7a63;     /* Verde para texto resaltado */
+  --color-text-main: #2d3f35;     /* Color de texto principal */
+  --color-bg: #f9fbf9;            /* Color de fondo de la página */
+  --color-white: #ffffff;
+  --color-danger: #ea8a8a;        /* Rojo para alertas o borrado */
+  --color-border: #d4eadc;        /* Color para líneas de división */
+  
+  /* Medidas para bordes y espaciado */
+  --spacing-base: 1rem;
+  --radius-lg: 0px;              /* Sin bordes redondeados (apariencia estructural rígida) */
+  --radius-sm: 0px;              /* Sin bordes redondeados */
+}
+
+/* --- REGLAS GENERALES --- */
+/* Configuración para que todos los elementos usen el mismo tipo de letra y márgenes. */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif; /* Tipografía básica escolar */
+  color: var(--color-text-main);
+  user-select: none; /* Desactiva la selección de texto */
+  -webkit-tap-highlight-color: transparent; /* Elimina el color de resalte al tocar elementos */
+}
+
+body {
+  background-color: var(--color-bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip; /* Evita el desplazamiento horizontal */
+}
+
+/* Formatos para títulos y párrafos */
+h1 { font-size: 2.2rem; margin-bottom: 0.5rem; text-align: center; }
+p { font-size: 1.2rem; text-align: center; color: var(--color-sage-dark); margin-bottom: 2rem; }
+
+/* Contenedor que limita el ancho de la aplicación */
+#app-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 2rem 2rem 2rem;
+  max-width: 1440px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* --- ESTRUCTURA DEL MENÚ --- */
+/* Distribución de columnas para menú, productos y carrito. */
+.layout-container {
+  display: flex;
+  gap: 1.5rem;
+  width: 100%;
+  flex: 1;
+  align-items: flex-start;
+  padding: 0 1rem;
+}
+
+/* Barra lateral de navegación */
+.menu-sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  border: 1px solid black; /* Borde rudo en lugar de sombras suaves y finas */
+  position: sticky;
+  top: 7rem; /* Ajuste para evitar que el fondo se salga de pantalla */
+  max-height: calc(100vh - 9rem); /* Alto limitado al espacio visible */
+  overflow-y: auto; /* Permite deslizar solo las categorías */
+}
+
+/* Botones de filtrado por categoría */
+.cat-btn {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  border: 1px solid var(--color-border);
+  background: #f1f5f2; /* Fondo sólido suave como el del vendedor */
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-align: left;
+  min-height: 4.5rem;
+  transition: 0.2s;
+}
+
+.cat-btn:hover {
+  background: #f8faf9;
+  border-color: var(--color-sage-soft);
+}
+.cat-btn.active {
+  background: var(--color-sage-dark); /* Fondo oscuro como el administrador */
+  color: white; /* Letras blancas para contraste */
+  border: 2px solid black; /* Resalta groso de manera clásica */
+  font-weight: bold;
+}
+.cat-btn.active * { color: white; } /* Asegura que el icono también sea blanco */
+
+/* --- FORMULARIOS --- */
+/* Contenedor de campos de entrada de datos */
+.form-container {
+  background: var(--color-white);
+  padding: 2.5rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid black;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Agrupación de etiquetas y campos */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.input-group label { font-size: 1.2rem; font-weight: 600; }
+.input-group input, .input-group select {
+  padding: 1rem;
+  font-size: 1.4rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+/* --- BOTONES --- */
+/* Estilos para elementos interactivos */
+.btn {
+  padding: 0.8rem 1.5rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border: 1px solid black; /* Bordes negros cuadrados y fuertes */
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+}
+.btn:hover {
+  background-color: lightgray;
+}
+.btn:active { background-color: gray; } 
+
+.btn-primary { background: var(--color-mint-primary); color: var(--color-sage-dark); }
+.btn-secondary { background: var(--color-white); border: 1px solid black; color: var(--color-text-main); }
+.btn-danger { background: var(--color-danger); color: white; }
+
+/* --- PRODUCTOS --- */
+/* Cuadrícula de visualización de productos */
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 1rem;
+}
+
+/* Tarjetas de producto interactivas (Modal) */
+.card {
+  height: 320px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-radius: var(--radius-lg);
+  border: 1px solid black;
+  background: white;
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+}
+
+.card:active {
+  transform: translateY(2px) scale(0.98);
+}
+
+/* Modal pop animation */
+@keyframes modalPop {
+  0% { transform: scale(0.85); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.card-image-container img {
+  transition: transform 0.3s ease;
+}
+.card:active .card-image-container img {
+  transform: scale(0.95);
+}
+
+.card-title { font-size: 1.3rem; font-weight: bold; text-align:center;}
+
+.qty-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0.5rem 0;
+}
+
+.qty-num {
+  font-size: 1.5rem;
+  min-width: 25px;
+  text-align: center;
+}
+
+/* Selección de modo (Para servir / Para llevar) */
+.mode-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.mode-btn {
+  flex: 1;
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--color-border);
+  background: white;
+  font-size: 1.4rem;
+  text-align: center;
+  font-weight: bold;
+  color: var(--color-sage-soft);
+}
+
+.mode-btn.active {
+  background: var(--color-mint-primary);
+  border-color: var(--color-sage-dark);
+  color: var(--color-sage-dark);
+}
+
+/* Elementos de stock y control de cantidades */
+.stock-badge {
+  background: var(--color-mint-light);
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-weight: bold;
+}
+.qty-btn {
+  width: 35px; height: 35px; border-radius: 50%; border: none;
+  background: var(--color-mint-light); font-weight: bold;
+}
+
+/* --- BARRA DEL CARRITO DE COMPRAS --- */
+/* Sección lateral que muestra el resumen del pedido */
+.shopping-cart-bar {
+  width: 300px;
+  flex-shrink: 0;
+  max-width: 100%;
+  padding: 1rem;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid black; /* Sin box-shadow elegante */
+  position: sticky;
+  top: 7rem; /* Ajuste para sincronizar con la barra lateral */
+  max-height: calc(100vh - 9rem); /* Alto limitado para ver el botón de pago */
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* --- ENCABEZADO SUPERIOR --- */
+/* Mantiene el título y el usuario visibles al desplazar la página */
+.kiosk-header {
+  position: sticky;
+  top: -1.5rem;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  background: white;
+  border-bottom: 2px solid black; /* Línea dura */
+  margin: -1.5rem -2rem 1.5rem -2rem; /* Sincronización con el contenedor principal */
+}
+
+.header-title { font-size: 2.5rem; font-weight: 800; }
+
+/* Botón para finalizar la sesión del usuario */
+.btn-logout {
+  background: #fff0f0; border: 2px solid #ffcccc; color: #c53030;
+}
+
+/* --- VISUALIZACIÓN DEL TOTAL --- */
+/* Área que resalta el monto total de la compra */
+.total-display {
+  background: var(--color-bg); padding: 1rem; margin: 1rem 0;
+  border-left: 5px solid var(--color-mint-primary);
+}
+.total-amount { font-size: 2.2rem; font-weight: 800; }
+
+/* Alineación de productos en la lista del carrito */
+.cart-item-row {
+  display: grid;
+  grid-template-columns: 30px 1fr 65px 65px;
+  gap: 8px; font-size: 0.95rem; border-bottom: 1px solid var(--color-border);
+}
+
+/* --- DISEÑO PARA PANTALLAS REDUCIDAS (RESPONSIVE) --- */
+@media screen and (max-width: 1024px) {
+  /* Kiosko: convierte la distribución horizontal a vertical */
+  .layout-container { flex-direction: column; }
+  
+  /* Menú lateral se convierte en una barra superior deslizable */
+  .menu-sidebar { width: 100%; flex-direction: row; overflow-x: auto; position: static; max-height: none; padding: 1rem; }
+  .menu-sidebar h3 { display: none; }
+  .cat-btn { flex: 1; min-width: 150px; font-size: 1rem; padding: 0.8rem; justify-content: center; text-align: center; }
+  
+  /* El carrito de compras se convierte en un bloque de ancho completo debajo de los productos */
+  .shopping-cart-bar { width: 100%; position: static; max-height: none; }
+  
+  /* Panel Admin: Botones adaptables */
+  .admin-tabs { flex-wrap: wrap; }
+  .tab-btn { flex: 1; min-width: 140px; text-align: center; }
+  
+  /* Tablas responsivas: evitan que la pantalla se desborde permitiendo scroll interno */
+  table { display: block; overflow-x: auto; white-space: nowrap; width: 100%; border: 1px solid var(--color-border); }
+}
+
+@media screen and (max-width: 600px) {
+  /* Teléfonos pequeños: cabecera apilada y botones estirados */
+  .kiosk-header { flex-direction: column; gap: 1rem; text-align: center; margin: -1.5rem -1rem 1rem -1rem; padding: 1rem; }
+  .kiosk-header div { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+  .btn-logout { width: 100%; }
+  .cat-btn { min-width: 120px; font-size: 0.9rem; }
+  
+  #app-container { padding: 1.5rem 1rem 2rem 1rem; }
+}
+
+/* --- PANEL DE GESTIÓN ADMINISTRATIVA --- */
+.admin-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.tab-btn { padding: 1rem; background: var(--color-border); border-radius: var(--radius-sm); border: 1px solid black; cursor: pointer; font-weight:bold; }
+.tab-btn.active { background: var(--color-sage-dark); color: white; }
+
+/* Tablas para visualización de datos de ventas y registros */
+table { width: 100%; border-collapse: collapse; }
+table th, table td { padding: 1rem; border-bottom: 1px solid var(--color-border); }
+
+/* --- CONTROL DE VISIBILIDAD DE CONTRASEÑA --- */
+.pass-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.pass-wrapper input {
+  width: 100%;
+  padding-right: 3rem !important; /* Espacio para el icono del ojo */
+}
+
+.pass-toggle {
+  position: absolute;
+  right: 0.8rem;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: 0;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  z-index: 5;
+}
+
+.pass-toggle:hover {
+  opacity: 1;
+}
+
+input::-ms-reveal, input::-ms-clear { display: none; } /* Oculta iconos por defecto del sistema */
+
